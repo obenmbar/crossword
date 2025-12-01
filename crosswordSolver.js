@@ -4,21 +4,27 @@ if (!parseInput(puzzle,words)){
     return
 }
 let board=board(puzzle)
+if (!solve(board,words)){
+    return "no Solution"
 }
 
-function solve(){
-for (let i=0;i<board.length;i++){
-    for (let j=0;j<board[i].length;j++){
-        if (board[i][j]!='.'&&board[i][j]!='0'){
-            let wordsNum=Number(board[i][j])
-            if(canPlaceWordHorizontally(wordLen,board[i],j)){
-                placeWordHorizontally(word,)
+}
+
+function solve(puzzle,words){
+    let board=board(puzzle)
+    let wordsIndex=0
+    for (let i=0;i<puzzle.length;i++){
+        for (let j=0;j<puzzle[i].length;j++){
+            if (puzzle[i][j]==='1'||puzzle[i][j]==='2'){
+                canPlaceWordHorizontally(words[wordsIndex])
+
             }
         }
     }
+
 }
     
-}
+
 function canPlaceWordHorizontally(word,row,indexOfStart){
     if(word.length+indexOfStart>row.length){
         return false
@@ -59,14 +65,14 @@ function placeWordVerically(indexOfStart, col, word) {
     return col
 }
 
-function board(puzzle){
-    let puzzleArr=(puzzle.split("\n"))
-    let board=[]
-    for (let i=0;i<puzzleArr.length;i++){
-        board.push([puzzleArr[i]])
+function board(puzzle) {
+    let result=puzzle.split("\n")
+    for (let i=0;i<result.length;i++){
+        result[i]=result[i].split("")
     }
-return board
+    return result
 }
+
 function parseInput(str,words){
     let countWords=0
     for (let i=0;i<str.length;i++){
