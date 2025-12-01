@@ -23,14 +23,12 @@ function canPlaceWordHorizontally(word,row,indexOfStart){
     if(word.length+indexOfStart>row.length){
         return false
     }
-    for (let i=indexOfStart;i<row.length-word.length+1;i++){
+    for (let i=indexOfStart;i<indexOfStart+word.length;i++){
         if (row[i]==='.'){
             return false
         }
-        if (word.length===row.slice(0,i)){
-            return true
-        }
     }
+    return true
 }
 // anana
 //...00000.// start =3 to 3+9=12-5=7 3
@@ -38,29 +36,27 @@ function canPlaceWordHorizontally(word,row,indexOfStart){
 
 function placeWordHorizontally(indexOfStart, row, word) {
     for (let i = 0; i < word.length; i++) {
-        row[indexOfStart + i] = word[i];
+        row[indexOfStart + i] = word[i]
     }
-    return row;
+    return row
 }
 
-function placeVertically(){
-    if(word.length+indexOfStart>row.length){
+function canPlaceWordVertically(indexOfStart,word,col){
+    if(word.length+indexOfStart>col.length){
         return false
     }
-    for (let i=indexOfStart;i<row.length-word.length+1;i++){
-        if (row[i]==='.'){
+    for (let i=indexOfStart;i<indexOfStart+word.length;i++){
+        if (col[i]==='.'){
             return false
         }
-        if (word.length===row.slice(0,i)){
-            return true
-        }
     }
+    return true
 }
-function placeWordVerically(indexOfStart, row, word) {
+function placeWordVerically(indexOfStart, col, word) {
     for (let i = 0; i < word.length; i++) {
-        row[indexOfStart + i] = word[i];
+        col[indexOfStart + i] = word[i]
     }
-    return row;
+    return col
 }
 
 function board(puzzle){
