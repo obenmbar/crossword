@@ -19,30 +19,48 @@ for (let i=0;i<board.length;i++){
 }
     
 }
-function canPlaceWordHorizontally(wordLen,row,indexOfStart){
-    if(wordLen+indexOfStart>row.length){
+function canPlaceWordHorizontally(word,row,indexOfStart){
+    if(word.length+indexOfStart>row.length){
         return false
     }
-    for (let i=indexOfStart;i<row.length;i++){
+    for (let i=indexOfStart;i<row.length-word.length+1;i++){
         if (row[i]==='.'){
-            if(wordLen>row.slice(indexOfStart,i).length){
-                return false
-            }else{
-                return true
-            }
+            return false
+        }
+        if (word.length===row.slice(0,i)){
+            return true
         }
     }
-    return true
+}
+// anana
+//...00000.// start =3 to 3+9=12-5=7 3
+// 9-5+1
+
+function placeWordHorizontally(indexOfStart, row, word) {
+    for (let i = 0; i < word.length; i++) {
+        row[indexOfStart + i] = word[i];
+    }
+    return row;
 }
 
-function placeWordHorizontally(indexOfStart,row,word){
-    for (let i=indexOfStart;i<word.length;i++){
-
-
+function placeVertically(){
+    if(word.length+indexOfStart>row.length){
+        return false
+    }
+    for (let i=indexOfStart;i<row.length-word.length+1;i++){
+        if (row[i]==='.'){
+            return false
+        }
+        if (word.length===row.slice(0,i)){
+            return true
+        }
     }
 }
-function placeVertically(){
-
+function placeWordVerically(indexOfStart, row, word) {
+    for (let i = 0; i < word.length; i++) {
+        row[indexOfStart + i] = word[i];
+    }
+    return row;
 }
 
 function board(puzzle){
