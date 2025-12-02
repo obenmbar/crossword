@@ -94,3 +94,24 @@ function parseInput(str,words){
         }
         return true
 }
+
+const getSlotLength = (matrix, r, c, direction) => {
+    let length = 0;
+    let R = matrix.length;
+    let C = matrix[0].length;
+    
+
+    if (direction === 'H') {
+        while (c < C && matrix[r][c] !== '.') {
+            length++;
+            c++;
+        }
+    } else if (direction === 'V') {
+        while (r < R && matrix[r][c] !== '.') {
+            length++;
+            r++;
+        }
+    }
+    return length;
+};
+ 
