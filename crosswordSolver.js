@@ -74,17 +74,23 @@ function board(puzzle) {
 }
 
 function parseInput(str,words){
-    let countWords=0
-    for (let i=0;i<str.length;i++){
-        if(Number(str[i])<0||Number(str[i])>2||str[i]!='.'||str[i]!='\n'){
-            return false
-        }
-        if(Number(str[i])>=0&&Number(str[i])<=2){
-            countWords+=Number(str[i])
-        }
-    }
-    if (countWords!=(words.length)){
+     if (puzzele.length===0 || words.length===0){
         return false
     }
-    return true
+    let count = 0
+    const allowedChars = ['0', '1', '2', '.', '\n'];
+    for (let value of puzzele) {
+        if (!allowedChars.includes(value)){
+            return false
+        }
+
+        if (Number(value) ===1 || Number(value)===2) {
+            count += Number(value)
+        }
+    }
+
+      if (count !== words.length){
+            return false
+        }
+        return true
 }
