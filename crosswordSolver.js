@@ -113,5 +113,37 @@ const getSlotLength = (matrix, r, c, direction) => {
         }
     }
     return length;
-};
+}
+
+const findSlots = (matrix) => {
+    const slots = [];
+    const R = matrix.length;
+    const C = matrix[0].length;
+    let slotId = 0; 
+
+    for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+            const char = matrix[r][c];
+  
+            if (char === '1' || char === '2') {
+                
+        
+                const lenH = getSlotLength(matrix, r, c, 'H');
+
+                const lenV = getSlotLength(matrix, r, c, 'V');
+                
+        
+                if (lenH > 1) { 
+                     slots.push({ id: slotId++, start: { r, c }, direction: 'H', length: lenH, word: null });
+                }
+              
+                if (lenV > 1) { 
+                     slots.push({ id: slotId++, start: { r, c }, direction: 'V', length: lenV, word: null });
+                }
+            }
+        }
+    }
+    
+    return slots
+}
  
