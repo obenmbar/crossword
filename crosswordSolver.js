@@ -23,7 +23,7 @@ function crosswordSolver(puzzle, words) {
   for (let row = 0; row < solutionGrid.length; row++) {
     for (let col = 0; col < solutionGrid[0].length; col++) {
       if (solutionGrid[row][col] === '0') {
-        console.log("Error00")
+        console.log("Error")
         return
       }
     }
