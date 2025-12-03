@@ -89,24 +89,22 @@ function parseInput(puzzle, words) {
 // a func to check horizontal implementation possibility
 function checkHorizontal(row, word, startPos) {
   let counter = 0
-
+  let match = ''
   for (let i = startPos; i < row.length; i++) {
-    if (row[i] === '.') {
-      return false
-    }else if (!isNaN(row[i])) {
+    if (row[i] === '.'){
+      break
+    } 
+    if (!isNaN(row[i])) {
       counter++
-    }else {
-      if (row[i] !== word[counter]) {
-        return false
+    } else {
+      if (row[i] !== word[counter] && word[counter] !== undefined) {
+        break
       }
       counter++
     }
-    if (counter === word.length) {
-      return true
-    }
   }
-
-  return false
+  
+  return counter === word.length
 }
 // a func to check vertical implementation possibility
 function checkVertical(grid, word, colIndex, rowIndex) {
