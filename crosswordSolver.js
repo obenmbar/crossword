@@ -89,7 +89,7 @@ function parseInput(puzzle, words) {
 // a func to check horizontal implementation possibility
 function checkHorizontal(row, word, startPos) {
   let counter = 0
-  let match = ''
+  
   for (let i = startPos; i < row.length; i++) {
     if (row[i] === '.'){
       break
