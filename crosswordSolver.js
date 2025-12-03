@@ -1,149 +1,170 @@
-function crosswordSolver(puzzle,words){
-if (!parseInput(puzzle,words)){
+function crosswordSolver(puzzle, words) {
+  let parsed = parseInput(puzzle, words)
+  if (!parsed) { 
     console.log("Error")
     return
-}
-let board=board(puzzle)
-if (!solve(board,words)){
-    return "no Solution"
-}
-
-}
-
-function solve(puzzle,words){
-    let board=board(puzzle)
-    let wordsIndex=0
-    for (let i=0;i<puzzle.length;i++){
-        for (let j=0;j<puzzle[i].length;j++){
-            if (puzzle[i][j]==='1'||puzzle[i][j]==='2'){
-                canPlaceWordHorizontally(words[wordsIndex])
-
-            }
-        }
-    }
-
-}
-    
-
-function canPlaceWordHorizontally(word,row,indexOfStart){
-    if(word.length+indexOfStart>row.length){
-        return false
-    }
-    for (let i=indexOfStart;i<indexOfStart+word.length;i++){
-        if (row[i]==='.'){
-            return false
-        }
-    }
-    return true
-}
-// anana
-//...00000.// start =3 to 3+9=12-5=7 3
-// 9-5+1
-
-function placeWordHorizontally(indexOfStart, row, word) {
-    for (let i = 0; i < word.length; i++) {
-        row[indexOfStart + i] = word[i]
-    }
-    return row
-}
-
-function canPlaceWordVertically(indexOfStart,word,col){
-    if(word.length+indexOfStart>col.length){
-        return false
-    }
-    for (let i=indexOfStart;i<indexOfStart+word.length;i++){
-        if (col[i]==='.'){
-            return false
-        }
-    }
-    return true
-}
-function placeWordVerically(indexOfStart, col, word) {
-    for (let i = 0; i < word.length; i++) {
-        col[indexOfStart + i] = word[i]
-    }
-    return col
-}
-
-function board(puzzle) {
-    let result=puzzle.split("\n")
-    for (let i=0;i<result.length;i++){
-        result[i]=result[i].split("")
-    }
-    return result
-}
-
-function parseInput(str,words){
-     if (puzzele.length===0 || words.length===0){
-        return false
-    }
-    let count = 0
-    const allowedChars = ['0', '1', '2', '.', '\n'];
-    for (let value of puzzele) {
-        if (!allowedChars.includes(value)){
-            return false
-        }
-
-        if (Number(value) ===1 || Number(value)===2) {
-            count += Number(value)
-        }
-    }
-
-      if (count !== words.length){
-            return false
-        }
-        return true
-}
-
-const getSlotLength = (matrix, r, c, direction) => {
-    let length = 0;
-    let R = matrix.length;
-    let C = matrix[0].length;
-    
-
-    if (direction === 'H') {
-        while (c < C && matrix[r][c] !== '.') {
-            length++;
-            c++;
-        }
-    } else if (direction === 'V') {
-        while (r < R && matrix[r][c] !== '.') {
-            length++;
-            r++;
-        }
-    }
-    return length;
-}
-
-const findSlots = (matrix) => {
-    const slots = [];
-    const R = matrix.length;
-    const C = matrix[0].length;
-    let slotId = 0; 
-
-    for (let r = 0; r < R; r++) {
-        for (let c = 0; c < C; c++) {
-            const char = matrix[r][c];
+  }
   
-            if (char === '1' || char === '2') {
-                
-        
-                const lenH = getSlotLength(matrix, r, c, 'H');
+  let solutionGrid = []
+  let reversedGrid = []
+  for (let i = 0; i < parsed.length; i++) {
+    solutionGrid[i] = parsed[i].slice()
+    reversedGrid[i] = parsed[i].slice()
+  }
 
-                const lenV = getSlotLength(matrix, r, c, 'V');
-                
-        
-                if (lenH > 1) { 
-                     slots.push({ id: slotId++, start: { r, c }, direction: 'H', length: lenH, word: null });
-                }
-              
-                if (lenV > 1) { 
-                     slots.push({ id: slotId++, start: { r, c }, direction: 'V', length: lenV, word: null });
-                }
-            }
-        }
+  let solved = solve(parsed, solutionGrid, words.slice(), 0)
+  let reversedSolved = solve(parsed, reversedGrid, words.slice().reverse(), 0)
+
+  if (!solved || !reversedSolved) {
+    console.log("Error")
+    return
+  }
+
+  for (let row = 0; row < solutionGrid.length; row++) {
+    for (let col = 0; col < solutionGrid[0].length; col++) {
+      if (solutionGrid[row][col] === '0') {
+        console.log("Error")
+        return
+      }
     }
-    
-    return slots
+  }
+
+  let solutionOutput = []
+  let reversedOutput = []
+  for (let row = 0; row < solutionGrid.length; row++) {
+    solutionOutput.push(solutionGrid[row].join(""))
+    reversedOutput.push(reversedGrid[row].join(""))
+  }
+  let finalOut1 = solutionOutput.join("\n")
+  let finalOut2 = reversedOutput.join("\n")
+  if (finalOut1 !== finalOut2) {
+    console.log("Error")
+    return
+  }
+  console.log(finalOut1)
 }
- 
+// a func to parse and validate the input
+function parseInput(puzzle, words) {
+  if (typeof (puzzle)!== "string" || !Array.isArray(words)){
+      return false
+  } 
+  if (puzzle.length === 0 || words.length === 0){
+    return false
+  } 
+  if (new Set(words).size !== words.length) {
+    return false
+  }
+  let rows = puzzle.split("\n")
+  
+  let colsLength = rows[0].length;
+  for (let i = 1; i < rows.length; i++) {
+    if (colsLength !== rows[i].length) {
+      return false
+    }
+  }
+
+  const allowedChars = ['1','2','0','.']
+  let result =[]
+  for (let i=0;i<rows.length;i++){
+    result[i]=rows[i].split("")
+  }
+  let wordsRequired = 0;
+  for (let i = 0; i < result.length; i++) {
+    for (let j = 0; j < result[i].length; j++) {
+      
+      if (!allowedChars.includes(result[i][j])) {
+        return false
+      }
+      if (result[i][j] === "1" || result[i][j] === "2"){
+        wordsRequired += +result[i][j]
+      } 
+    }
+  }
+
+  if (wordsRequired !== words.length) {
+    return false
+  }
+  return result
+}
+// a func to check horizontal implementation possibility
+function checkHorizontal(row, word, startPos) {
+  let counter = 0
+
+  for (let i = startPos; i < row.length; i++) {
+    if (row[i] === '.') {
+      return false
+    }else if (!isNaN(row[i])) {
+      counter++
+    }else {
+      if (row[i] !== word[counter]) {
+        return false
+      }
+      counter++
+    }
+    if (counter === word.length) {
+      return true
+    }
+  }
+
+  return false
+}
+// a func to check vertical implementation possibility
+function checkVertical(grid, word, colIndex, rowIndex) {
+  let count = 0
+  for (let i = rowIndex; i< grid.length; i++) {
+    if (grid[i][colIndex] === '.'){
+      break
+    } 
+    if (!isNaN(grid[i][colIndex])) {
+      count++
+    }else {
+      if (grid[i][colIndex] !== word[count]) {
+        break
+      }
+      count++
+    }
+    if (count === word.length){
+      return true
+    } 
+  }
+  return false
+}
+// the core function using backtracking to solve the crossword
+function solve(grid, solved, words, index) {
+  if (index === words.length) {
+    return true
+  }
+  let word = words[index]
+  for (let row = 0; row < grid.length; row++) {
+    for (let col = 0; col < grid[0].length; col++) {
+      if (grid[row][col] === '1' || grid[row][col] === '2') {
+       if (checkHorizontal(solved[row], word, col)) {
+        let backup = solved[row].slice()
+          for (let i = 0; i < word.length; i++) {
+             solved[row][col + i] = word[i]
+            }
+    if (solve(grid, solved, words, index + 1)) {
+         return true
+       }
+      solved[row] = backup
+    }
+
+        if (checkVertical(solved, word, col, row)) {
+          let backupCol = []
+          for (let i = 0; i < word.length; i++) {
+            backupCol.push(solved[row + i][col])
+            solved[row + i][col] = word[i]
+          }
+          if (solve(grid, solved, words, index + 1)) {
+            return true
+          }
+          for (let i = 0; i < word.length; i++){
+            solved[row + i][col] = backupCol[i]
+          }
+        
+        }
+      }
+    }
+  }
+  return false
+}
