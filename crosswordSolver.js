@@ -108,24 +108,22 @@ function checkHorizontal(row, word, startPos) {
 }
 // a func to check vertical implementation possibility
 function checkVertical(grid, word, colIndex, rowIndex) {
-  let count = 0
-  for (let i = rowIndex; i< grid.length; i++) {
-    if (grid[i][colIndex] === '.'){
+  var count = 0
+  for (var i = rowIndex; i < grid.length; i++) {
+    if (grid[i][colIndex] === '.') {
       break
-    } 
+    }
     if (!isNaN(grid[i][colIndex])) {
       count++
-    }else {
-      if (grid[i][colIndex] !== word[count]) {
+    } else {
+      if (grid[i][colIndex] !== word[count] && word[count] !== undefined) {
         break
       }
       count++
     }
-    if (count === word.length){
-      return true
-    } 
   }
-  return false
+  
+  return count === word.length
 }
 // the core function using backtracking to solve the crossword
 function solve(grid, solved, words, index) {
