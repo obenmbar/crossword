@@ -89,41 +89,45 @@ function parseInput(puzzle, words) {
 // a func to check horizontal implementation possibility
 function checkHorizontal(row, word, startPos) {
   let counter = 0
-  
   for (let i = startPos; i < row.length; i++) {
-    if (row[i] === '.'){
+    if (row[i] === '.') {
       break
-    } 
-    if (!isNaN(row[i])) {
-      counter++
-    } else {
-      if (row[i] !== word[counter] && word[counter] !== undefined) {
-        break
-      }
-      counter++
     }
+    if (!isNaN(row[i])) {   
+      counter++
+      continue
+    }
+    if (counter >= word.length) {
+      return false
+    }
+    if (row[i] !== word[counter]) {
+      return false
+    }
+    counter++
   }
-  
   return counter === word.length
 }
 // a func to check vertical implementation possibility
-function checkVertical(grid, word, colIndex, rowIndex) {
-  var count = 0
-  for (var i = rowIndex; i < grid.length; i++) {
-    if (grid[i][colIndex] === '.') {
+function checkVertical(grid, word, col, startRow) {
+  let index = 0
+  for (let r = startRow; r < grid.length; r++) {
+    if (grid[r][col] === '.') {
       break
     }
-    if (!isNaN(grid[i][colIndex])) {
-      count++
-    } else {
-      if (grid[i][colIndex] !== word[count] && word[count] !== undefined) {
+    if (!isNaN(grid[r][col])) {
+      index++
+    }
+    else {
+      if (index >= word.length) {
         break
       }
-      count++
+      if (grid[r][col] !== word[index]) {
+        break
+      }
+      index++
     }
   }
-  
-  return count === word.length
+  return index === word.length
 }
 // the core function using backtracking to solve the crossword
 function solve(grid, solved, words, index) {
